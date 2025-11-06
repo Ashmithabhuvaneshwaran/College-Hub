@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Admin - Change User</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Roboto","Lucida Grande","DejaVu Sans","Bitstream Vera Sans",Verdana,Arial,sans-serif;
+            font-size: 13px;
+            line-height: 20px;
+            color: #333;
+            background: #fff;
+        }
+
+        /* Header Styles */
+        #header {
+            background: #417690;
+            color: #ffc;
+            overflow: hidden;
+        }
+
+        #branding {
+            float: left;
+        }
+
+        #branding h1 {
+            padding: 0 20px;
+            font-size: 18px;
+            margin: 8px 0;
+            font-weight: normal;
+        }
+
+        #branding h1 a {
+            color: #f4f379;
+            text-decoration: none;
+        }
+
+        #user-tools {
+            float: right;
+            padding: 1.2em 20px;
+            font-size: 11px;
+            text-align: right;
+        }
+
+        #user-tools a {
+            color: #ffc;
+            text-decoration: underline;
+        }
+
+        /* Navigation */
+        .breadcrumbs {
+            background: #79aec8;
+            padding: 10px 40px;
+            border: none;
+            font-size: 11px;
+            color: #c4dce8;
+        }
+
+        .breadcrumbs a {
+            color: #ffc;
+            text-decoration: none;
+        }
+
+        /* Content Area */
+        #content {
+            padding: 20px 40px;
+        }
+
+        .content-main {
+            float: left;
+            width: 100%;
+        }
+
+        /* Form Styles */
+        .form-row {
+            overflow: hidden;
+            padding: 10px;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-row:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .form-row label {
+            float: left;
+            width: 150px;
+            padding-right: 10px;
+            font-weight: bold;
+            color: #666;
+            text-align: right;
+            margin-top: 3px;
+        }
+
+        .form-row .field-box {
+            float: left;
+            width: 400px;
+        }
+
+        .form-row input[type="text"],
+        .form-row input[type="email"],
+        .form-row input[type="password"],
+        .form-row select,
+        .form-row textarea {
+            padding: 5px 6px;
+            font-size: 13px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+        }
+
+        .form-row textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-row input[type="file"] {
+            border: none;
+            padding: 3px 0;
+        }
+
+        .form-row .help {
+            color: #666;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* Fieldset Styles */
+        fieldset {
+            border: none;
+            margin: 20px 0;
+        }
+
+        fieldset h2 {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #666;
+            background: #f8f8f8;
+            padding: 10px 15px;
+            margin: 0 0 15px 0;
+            border: 1px solid #eee;
+            border-radius: 4px 4px 0 0;
+            font-weight: bold;
+        }
+
+        .fieldBox {
+            padding: 0 15px 15px 15px;
+            border: 1px solid #eee;
+            border-top: none;
+            background: #fafafa;
+        }
+
+        /* Submit Row */
+        .submit-row {
+            padding: 12px 14px;
+            margin: 15px 0;
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: right;
+        }
+
+        .submit-row input {
+            background: #417690;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+
+        .submit-row input:hover {
+            background: #205067;
+        }
+
+        .submit-row .deletelink {
+            background: #ba2121;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            float: left;
+        }
+
+        .submit-row .deletelink:hover {
+            background: #a41515;
+        }
+
+        /* Object Tools */
+        .object-tools {
+            float: right;
+            margin: -35px 0 0 0;
+        }
+
+        .object-tools a {
+            background: #999;
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .object-tools a:hover {
+            background: #777;
+        }
+
+        /* Password Display */
+        .password-strength {
+            margin-top: 10px;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .readonly {
+            padding: 5px 0;
+            color: #666;
+            font-family: monospace;
+            font-size: 12px;
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div id="header">
+        <div id="branding">
+            <h1><a href="/admin/">Django administration</a></h1>
+        </div>
+        <div id="user-tools">
+            Welcome, <strong>admin</strong>. 
+            <a href="/admin/password_change/">Change password</a> / 
+            <a href="/admin/logout/">Log out</a>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <a href="/admin/">Home</a> › 
+        <a href="/admin/main_app/">Main_App</a> › 
+        <a href="/admin/main_app/customuser/">Custom users</a> › 
+        Change custom user
+    </div>
+
+    <!-- Content -->
+    <div id="content" class="clearfix">
+        <h1>Change custom user</h1>
+        
+        <div class="object-tools">
+            <a href="/admin/main_app/customuser/5/history/">HISTORY</a>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            <div>
+                <fieldset class="module aligned">
+                    <div class="form-row field-email">
+                        <div>
+                            <label for="id_email">Email:</label>
+                            <div class="field-box">
+                                <input type="email" name="email" value="kanishkakanagaraj23102005@gmail.com" maxlength="254" required id="id_email">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row field-password">
+                        <div>
+                            <label for="id_password">Password:</label>
+                            <div class="field-box">
+                                <div class="readonly">
+                                    <strong>algorithm:</strong> pbkdf2_sha256 <strong>iterations:</strong> 216000 <strong>salt:</strong> yCZdOj****** <strong>hash:</strong> g/7wDu**********************************
+                                </div>
+                                <div class="help">
+                                    Raw passwords are not stored, so there is no way to see this user's password, but you can change the password using <a href="/admin/main_app/customuser/5/password/">this form</a>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="module aligned">
+                    <h2>Personal info</h2>
+                    <div class="fieldBox">
+                        <div class="form-row field-first_name">
+                            <div>
+                                <label for="id_first_name">First name:</label>
+                                <div class="field-box">
+                                    <input type="text" name="first_name" value="KANISHKA" maxlength="150" id="id_first_name">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row field-last_name">
+                            <div>
+                                <label for="id_last_name">Last name:</label>
+                                <div class="field-box">
+                                    <input type="text" name="last_name" value="K" maxlength="150" id="id_last_name">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row field-gender">
+                            <div>
+                                <label for="id_gender">Gender:</label>
+                                <div class="field-box">
+                                    <select name="gender" id="id_gender">
+                                        <option value="M" selected>Male</option>
+                                        <option value="F">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row field-profile_pic">
+                            <div>
+                                <label for="id_profile_pic">Profile pic:</label>
+                                <div class="field-box">
+                                    <input type="file" name="profile_pic" accept="image/*" id="id_profile_pic">
+                                    <div class="help">Currently: <em>No file selected</em></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row field-address">
+                            <div>
+                                <label for="id_address">Address:</label>
+                                <div class="field-box">
+                                    <textarea name="address" cols="40" rows="10" id="id_address">Imported from resume</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="module aligned">
+                    <h2>Permissions</h2>
+                    <div class="fieldBox">
+                        <div class="form-row field-is_active">
+                            <div>
+                                <label for="id_is_active">Active:</label>
+                                <div class="field-box">
+                                    <input type="checkbox" name="is_active" id="id_is_active" checked>
+                                    <div class="help">Designates whether this user should be treated as active. Unselect this instead of deleting accounts.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row field-is_staff">
+                            <div>
+                                <label for="id_is_staff">Staff status:</label>
+                                <div class="field-box">
+                                    <input type="checkbox" name="is_staff" id="id_is_staff">
+                                    <div class="help">Designates whether the user can log into this admin site.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row field-is_superuser">
+                            <div>
+                                <label for="id_is_superuser">Superuser status:</label>
+                                <div class="field-box">
+                                    <input type="checkbox" name="is_superuser" id="id_is_superuser">
+                                    <div class="help">Designates that this user has all permissions without explicitly assigning them.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="module aligned">
+                    <h2>Important dates</h2>
+                    <div class="fieldBox">
+                        <div class="form-row field-last_login">
+                            <div>
+                                <label for="id_last_login">Last login:</label>
+                                <div class="field-box">
+                                    <input type="text" name="last_login" value="Oct. 30, 2025, 9:15 p.m." readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row field-date_joined">
+                            <div>
+                                <label for="id_date_joined">Date joined:</label>
+                                <div class="field-box">
+                                    <input type="text" name="date_joined" value="Oct. 23, 2025, 2:30 p.m." readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="module aligned">
+                    <h2>Additional info</h2>
+                    <div class="fieldBox">
+                        <div class="form-row field-user_type">
+                            <div>
+                                <label for="id_user_type">User type:</label>
+                                <div class="field-box">
+                                    <select name="user_type" id="id_user_type">
+                                        <option value="1">HOD</option>
+                                        <option value="2" selected>Staff</option>
+                                        <option value="3">Student</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row field-fcm_token">
+                            <div>
+                                <label for="id_fcm_token">Fcm token:</label>
+                                <div class="field-box">
+                                    <textarea name="fcm_token" cols="40" rows="3" id="id_fcm_token"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="submit-row">
+                    <a href="/admin/main_app/customuser/5/delete/" class="deletelink">Delete</a>
+                    <input type="hidden" name="csrfmiddlewaretoken" value="your-csrf-token-here">
+                    <input type="submit" value="Save" name="_save">
+                    <input type="submit" value="Save and continue editing" name="_continue">
+                    <input type="submit" value="Save and add another" name="_addanother">
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

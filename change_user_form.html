@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change User</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .form-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-header {
+            color: #666;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .form-row {
+            margin-bottom: 15px;
+        }
+        .form-row label {
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+            color: #333;
+            vertical-align: top;
+            margin-top: 5px;
+        }
+        .form-row input, .form-row select, .form-row textarea {
+            width: 300px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .form-row textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        .section-header {
+            background-color: #b8cce4;
+            color: #333;
+            padding: 10px;
+            margin: 20px -20px 15px -20px;
+            font-weight: bold;
+        }
+        .password-info {
+            color: #666;
+            font-size: 12px;
+            margin-left: 125px;
+            margin-top: 5px;
+        }
+        .algorithm-info {
+            font-family: monospace;
+            font-size: 12px;
+            color: #666;
+            margin-left: 125px;
+        }
+        .file-input {
+            border: none;
+            padding: 0;
+        }
+        .history-btn {
+            float: right;
+            background-color: #666;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            Change user
+            <button class="history-btn">HISTORY</button>
+        </div>
+        
+        <form>
+            <div class="form-row">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" value="kanishkakanagaraj23102005@gmail.com">
+            </div>
+            
+            <div class="form-row">
+                <label for="password">Password:</label>
+                <div>
+                    <div class="algorithm-info">
+                        <strong>algorithm:</strong> pbkdf2_sha256 <strong>iterations:</strong> 216000 <strong>salt:</strong> yCZdOj****** <strong>hash:</strong> g/7wDu**********************************
+                    </div>
+                    <div class="password-info">
+                        Raw passwords are not stored, so there is no way to see this user's password, but you can change the password using <a href="#">this form</a>.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header">Personal info</div>
+            
+            <div class="form-row">
+                <label for="first_name">First name:</label>
+                <input type="text" id="first_name" name="first_name" value="KANISHKA">
+            </div>
+            
+            <div class="form-row">
+                <label for="last_name">Last name:</label>
+                <input type="text" id="last_name" name="last_name" value="K">
+            </div>
+            
+            <div class="form-row">
+                <label for="gender">Gender:</label>
+                <select id="gender" name="gender">
+                    <option value="M" selected>Male</option>
+                    <option value="F">Female</option>
+                </select>
+            </div>
+            
+            <div class="form-row">
+                <label for="profile_pic">Profile pic:</label>
+                <input type="file" id="profile_pic" name="profile_pic" class="file-input">
+                <span>No file chosen</span>
+            </div>
+            
+            <div class="form-row">
+                <label for="address">Address:</label>
+                <textarea id="address" name="address">Imported from resume</textarea>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

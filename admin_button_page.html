@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .edit-user-btn {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+        }
+
+        .edit-user-btn:hover {
+            background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.4);
+        }
+
+        .edit-user-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+        }
+
+        .edit-icon {
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            margin: 20px 0;
+        }
+
+        .demo-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 30px;
+            border-left: 4px solid #007bff;
+        }
+
+        .demo-section h3 {
+            color: #007bff;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Interface Demo</h1>
+        
+        <p class="description">
+            Click the button below to open the Django Admin interface replica that I created. 
+            This will open the HTML page instead of going to the actual Django admin.
+        </p>
+
+        <div class="button-container">
+            <button class="edit-user-btn" onclick="openAdminInterface()">
+                <span class="edit-icon">✏️</span>
+                Edit User in Admin
+            </button>
+        </div>
+
+        <div class="demo-section">
+            <h3>What you'll see:</h3>
+            <ul>
+                <li>Complete Django admin interface replica</li>
+                <li>Collapsible sidebar navigation</li>
+                <li>User edit form with all fields</li>
+                <li>Interactive elements and animations</li>
+                <li>Responsive design that works on all devices</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function openAdminInterface() {
+            // Open the Django admin interface HTML page
+            window.open('django_admin_interface.html', '_blank');
+            
+            // Alternative: Open in same window
+            // window.location.href = 'django_admin_interface.html';
+            
+            // Alternative: Open in a modal/popup (if you prefer)
+            // openInModal();
+        }
+
+        function openInModal() {
+            // Create a modal overlay
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            `;
+
+            // Create iframe for the admin interface
+            const iframe = document.createElement('iframe');
+            iframe.src = 'django_admin_interface.html';
+            iframe.style.cssText = `
+                width: 95%;
+                height: 95%;
+                border: none;
+                border-radius: 8px;
+                background: white;
+            `;
+
+            // Create close button
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '×';
+            closeBtn.style.cssText = `
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background: #ff4757;
+                color: white;
+                border: none;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                font-size: 24px;
+                cursor: pointer;
+                z-index: 10001;
+            `;
+            
+            closeBtn.onclick = () => document.body.removeChild(modal);
+
+            modal.appendChild(iframe);
+            modal.appendChild(closeBtn);
+            document.body.appendChild(modal);
+
+            // Close on background click
+            modal.onclick = (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            };
+        }
+
+        // You can also add keyboard shortcut
+        document.addEventListener('keydown', function(event) {
+            // Press 'E' to open edit interface
+            if (event.key === 'e' || event.key === 'E') {
+                openAdminInterface();
+            }
+        });
+    </script>
+</body>
+</html>

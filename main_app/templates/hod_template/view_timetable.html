@@ -1,0 +1,92 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+{% load timetable_filters %}
+{% block page_title %}{{page_title}}{% endblock page_title %}
+
+{% block content %}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="card-title"><i class="fas fa-calendar-alt"></i> {{page_title}}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover timetable-table">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th width="10%">DAY/TIME</th>
+                                        <th width="12.85%">09:00AM-<br>09:50AM<br><strong>I</strong></th>
+                                        <th width="12.85%">09:50AM-<br>10:40AM<br><strong>II</strong></th>
+                                        <th width="12.85%">10:40AM-<br>10:50AM<br><strong>III</strong></th>
+                                        <th width="12.85%">10:50AM-<br>11:40AM<br><strong>IV</strong></th>
+                                        <th width="12.85%">01:30PM-<br>02:20PM<br><strong>V</strong></th>
+                                        <th width="12.85%">02:20PM-<br>03:10PM<br><strong>VI</strong></th>
+                                        <th width="12.85%">03:10PM-<br>04:00PM<br><strong>VII</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for day in days %}
+                                    <tr>
+                                        <td class="font-weight-bold bg-light">{{day}}</td>
+                                        {% for period in periods %}
+                                            {% with timetable|get_item:day|get_item:period as entry %}
+                                            <td class="{% if entry.is_lab %}table-warning{% elif entry.is_break %}table-danger{% elif entry.is_activity %}table-success{% elif entry.subject %}table-info{% else %}table-secondary{% endif %}">
+                                                {% if entry.is_break %}
+                                                    <span class="badge badge-danger">{{entry.notes|upper}}</span>
+                                                {% elif entry.is_activity %}
+                                                    <span class="badge badge-success">ACTIVITY</span>
+                                                {% elif entry.subject %}
+                                                    <strong>{{entry.subject.name}}</strong>
+                                                    {% if entry.is_lab %}
+                                                        <br><span class="badge badge-warning">LAB</span>
+                                                    {% endif %}
+                                                    {% if entry.subject.staff %}
+                                                        <br><small>{{entry.subject.staff.admin.first_name}}</small>
+                                                    {% endif %}
+                                                {% else %}
+                                                    <small class="text-muted">{{entry.notes|default:"Free"}}</small>
+                                                {% endif %}
+                                            </td>
+                                            {% endwith %}
+                                        {% endfor %}
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-12">
+                                <h5>Legend:</h5>
+                                <span class="badge badge-info mr-2">Regular Class</span>
+                                <span class="badge badge-warning mr-2">Lab Session</span>
+                                <span class="badge badge-success mr-2">Activity</span>
+                                <span class="badge badge-danger mr-2">Break/Lunch</span>
+                                <span class="badge badge-secondary">Free Period</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.timetable-table {
+    font-size: 0.9rem;
+}
+.timetable-table td {
+    vertical-align: middle;
+    text-align: center;
+    padding: 12px 8px;
+}
+.timetable-table th {
+    text-align: center;
+    vertical-align: middle;
+}
+</style>
+{% endblock content %}

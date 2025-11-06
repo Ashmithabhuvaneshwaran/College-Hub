@@ -141,4 +141,10 @@ urlpatterns = [
     path('student/view/result/', student_views.student_view_result,
          name='student_view_result'),
 
+    # Resume upload routes
+    path('admin/upload-resume/', hod_views.upload_resume, name='upload_resume'),
+    path('admin/manage-resume-uploads/', hod_views.manage_resume_uploads, name='manage_resume_uploads'),
+    path('admin/view-timetable/', hod_views.view_timetable, name='view_timetable'),
+    path('admin/view-timetable/<int:course_id>/', hod_views.view_timetable, name='view_timetable_course'),
+
 ]

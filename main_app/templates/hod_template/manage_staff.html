@@ -30,10 +30,16 @@
                                 {% for staff in allStaff %}
                                 <tr>
                                     <td>{{ forloop.counter }}</td>
-                                    <td>{{staff.last_name}}, {{staff.first_name}}</td>
+                                    <td>{{staff.first_name}} {{staff.last_name}}</td>
                                     <td>{{staff.email}}</td>
                                     <td>{{staff.gender}}</td>
-                                    <td>{{staff.staff.course.name}}</td>
+                                    <td>
+                                        {% if staff.staff %}
+                                            {{staff.staff.course.name|default:"No Course"}}
+                                        {% else %}
+                                            <span class="text-danger">No Profile</span>
+                                        {% endif %}
+                                    </td>
                                     <td>
                                         {% if staff.profile_pic == ""  %}
                                         No Image
@@ -43,8 +49,13 @@
                                         {% endif %}
                                     </td>
                                     <td>
-                                        <a href="{% url 'edit_staff' staff.staff.id %}" class="btn btn-info">Edit</a> - 
-                                        <a href="{% url 'delete_staff' staff.staff.id %}" class="btn btn-danger" onclick="return confirm('Are you sure about this ?')">Delete</a>
+                                        {% if staff.staff %}
+                                            <a href="{% url 'edit_staff' staff.staff.id %}" class="btn btn-info">Edit</a> - 
+                                            <a href="{% url 'delete_staff' staff.staff.id %}" class="btn btn-danger" onclick="return confirm('Are you sure about this ?')">Delete</a>
+                                        {% else %}
+                                            <span class="text-danger">Profile Missing</span>
+                                            <button class="btn btn-warning btn-sm create-profile-btn" data-user-id="{{staff.id}}" data-email="{{staff.email}}">Create Profile</button>
+                                        {% endif %}
                                     
                                     </td>
                                 </tr>
@@ -57,4 +68,23 @@
         </div>
     </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const createButtons = document.querySelectorAll('.create-profile-btn');
+    createButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const userId = this.getAttribute('data-user-id');
+            const email = this.getAttribute('data-email');
+            if (confirm('Create Staff profile for ' + email + '?')) {
+                // You can implement AJAX call here or redirect to a create profile page
+                alert('Feature to create missing staff profiles can be implemented here.');
+                // For now, suggest manual solution
+                alert('Please contact administrator to create Staff profile for this user.');
+            }
+        });
+    });
+});
+</script>
+
 {% endblock content %}

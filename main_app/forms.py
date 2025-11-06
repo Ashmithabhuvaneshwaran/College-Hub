@@ -19,20 +19,31 @@ class CustomUserForm(FormSettings):
     first_name = forms.CharField(required=True)
     last_name = forms.CharField(required=True)
     address = forms.CharField(widget=forms.Textarea)
-    password = forms.CharField(widget=forms.PasswordInput)
+    password = forms.CharField(widget=forms.PasswordInput, required=False)
     widget = {
         'password': forms.PasswordInput(),
     }
-    profile_pic = forms.ImageField()
+    profile_pic = forms.ImageField(required=False)
 
     def __init__(self, *args, **kwargs):
         super(CustomUserForm, self).__init__(*args, **kwargs)
 
         if kwargs.get('instance'):
-            instance = kwargs.get('instance').admin.__dict__
+            # Handle both Staff/Student instances and CustomUser instances
+            instance = kwargs.get('instance')
+            if hasattr(instance, 'admin'):
+                # This is a Staff or Student instance
+                user_data = instance.admin.__dict__
+            else:
+                # This is a CustomUser instance
+                user_data = instance.__dict__
+                
             self.fields['password'].required = False
+            # Make profile_pic optional for existing users
+            self.fields['profile_pic'].required = False
             for field in CustomUserForm.Meta.fields:
-                self.fields[field].initial = instance.get(field)
+                if field in user_data:
+                    self.fields[field].initial = user_data.get(field)
             if self.instance.pk is not None:
                 self.fields['password'].widget.attrs['placeholder'] = "Fill this only if you wish to update password"
 
@@ -53,7 +64,7 @@ class CustomUserForm(FormSettings):
 
     class Meta:
         model = CustomUser
-        fields = ['first_name', 'last_name', 'email', 'gender',  'password','profile_pic', 'address' ]
+        fields = ['first_name', 'last_name', 'email', 'gender', 'password', 'profile_pic', 'address']
 
 
 class StudentForm(CustomUserForm):

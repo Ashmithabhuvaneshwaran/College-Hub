@@ -1,0 +1,254 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+{% block page_title %}
+Manage Resume Uploads
+{% endblock page_title %}
+
+{% block content %}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Resume Uploads - Processing Status</h3>
+                        <div class="card-tools">
+                            <a href="{% url 'upload_resume' %}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-upload"></i> Upload New Resume
+                            </a>
+                        </div>
+                    </div>
+                    <!-- /.card-header -->
+                    
+                    <!-- Display messages -->
+                    {% if messages %}
+                    <div class="m-3">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="card-body">
+                        {% if resumes %}
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>File Name</th>
+                                        <th>Uploaded By</th>
+                                        <th>Uploaded At</th>
+                                        <th>Status</th>
+                                        <th>Processed At</th>
+                                        <th>Processing Error</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for resume in resumes %}
+                                    <tr>
+                                        <td>{{ resume.id }}</td>
+                                        <td>
+                                            <a href="{{ resume.resume.url }}" target="_blank" title="View file">
+                                                <i class="fas fa-file-pdf"></i> {{ resume.resume.name|slice:"9:" }}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            {% if resume.uploaded_by %}
+                                                {{ resume.uploaded_by.first_name }} {{ resume.uploaded_by.last_name }}
+                                            {% else %}
+                                                <em>Unknown</em>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ resume.created_at|date:"Y-m-d H:i" }}</td>
+                                        <td>
+                                            {% if resume.processed %}
+                                                {% if resume.processing_error %}
+                                                    <span class="badge badge-danger">
+                                                        <i class="fas fa-times-circle"></i> Failed
+                                                    </span>
+                                                {% else %}
+                                                    <span class="badge badge-success">
+                                                        <i class="fas fa-check-circle"></i> Success
+                                                    </span>
+                                                {% endif %}
+                                            {% else %}
+                                                <span class="badge badge-warning">
+                                                    <i class="fas fa-spinner"></i> Processing...
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if resume.processed_at %}
+                                                {{ resume.processed_at|date:"Y-m-d H:i" }}
+                                            {% else %}
+                                                <em>-</em>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if resume.processing_error %}
+                                                <div class="text-danger" style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">
+                                                    {{ resume.processing_error }}
+                                                </div>
+                                            {% else %}
+                                                <span class="text-muted">-</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <a href="{{ resume.resume.url }}" target="_blank" class="btn btn-sm btn-info" title="Download">
+                                                <i class="fas fa-download"></i>
+                                            </a>
+                                            {% if resume.created_user %}
+                                                <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#userModal{{ resume.id }}" title="View User Credentials">
+                                                    <i class="fas fa-user-check"></i>
+                                                </button>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> No resumes have been uploaded yet. 
+                            <a href="{% url 'upload_resume' %}">Upload your first resume</a>.
+                        </div>
+                        {% endif %}
+                    </div>
+                    <!-- /.card-body -->
+                    
+                    <div class="card-footer">
+                        <a href="{% url 'admin_home' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+                <!-- /.card -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- User Credentials Modals -->
+{% for resume in resumes %}
+    {% if resume.created_user %}
+    <div class="modal fade" id="userModal{{ resume.id }}" tabindex="-1" role="dialog" aria-labelledby="userModalLabel{{ resume.id }}" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-success">
+                    <h5 class="modal-title" id="userModalLabel{{ resume.id }}">
+                        <i class="fas fa-user-check"></i> Created User Credentials
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> <strong>Important:</strong> Save these credentials now! 
+                        The password is stored temporarily and should be shared with the user securely.
+                    </div>
+                    
+                    <table class="table table-bordered">
+                        <tr>
+                            <th width="30%">User ID</th>
+                            <td><strong>{{ resume.created_user.id }}</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Email (Username)</th>
+                            <td>
+                                <code>{{ resume.created_user.email }}</code>
+                                <button class="btn btn-sm btn-outline-secondary ml-2" onclick="copyToClipboard('{{ resume.created_user.email }}')">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Generated Password</th>
+                            <td>
+                                <code id="password{{ resume.id }}">{{ resume.generated_password }}</code>
+                                <button class="btn btn-sm btn-outline-secondary ml-2" onclick="copyToClipboard('{{ resume.generated_password }}')">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Full Name</th>
+                            <td>{{ resume.created_user.first_name }} {{ resume.created_user.last_name }}</td>
+                        </tr>
+                        <tr>
+                            <th>User Type</th>
+                            <td>
+                                {% if resume.created_user.user_type == '1' %}
+                                    <span class="badge badge-danger">Admin</span>
+                                {% elif resume.created_user.user_type == '2' %}
+                                    <span class="badge badge-info">Staff</span>
+                                {% else %}
+                                    <span class="badge badge-primary">Student</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Gender</th>
+                            <td>{{ resume.created_user.get_gender_display }}</td>
+                        </tr>
+                        <tr>
+                            <th>Created At</th>
+                            <td>{{ resume.created_user.created_at|date:"Y-m-d H:i:s" }}</td>
+                        </tr>
+                    </table>
+
+                    <div class="alert alert-info mt-3">
+                        <strong>Login URL:</strong> <br>
+                        <code>{{ request.scheme }}://{{ request.get_host }}/</code>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="openEditUserPage()">
+                        <i class="fas fa-edit"></i> Edit User in Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+
+<style>
+.table td {
+    vertical-align: middle;
+}
+.badge {
+    padding: 0.4em 0.6em;
+}
+</style>
+
+<script>
+function copyToClipboard(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = 0;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    
+    // Show toast notification
+    alert('Copied to clipboard: ' + text);
+}
+
+function openEditUserPage() {
+    // Open the Django admin interface
+    window.open('/admin/', '_blank');
+}
+</script>
+{% endblock content %}

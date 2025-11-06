@@ -26,8 +26,14 @@ def staff_home(request):
         attendance_count = Attendance.objects.filter(subject=subject).count()
         subject_list.append(subject.name)
         attendance_list.append(attendance_count)
+    
+    # Build staff name display - handle single-word names
+    staff_name = str(staff.admin.first_name)
+    if staff.admin.last_name:
+        staff_name += ' ' + str(staff.admin.last_name[0])
+    
     context = {
-        'page_title': 'Staff Panel - ' + str(staff.admin.first_name) + ' ' + str(staff.admin.last_name[0]) + '' + ' (' + str(staff.course) + ')',
+        'page_title': 'Staff Panel - ' + staff_name + ' (' + str(staff.course) + ')',
         'total_students': total_students,
         'total_attendance': total_attendance,
         'total_leave': total_leave,
@@ -62,9 +68,14 @@ def get_students(request):
             course_id=subject.course.id, session=session)
         student_data = []
         for student in students:
+            # Handle single-word names (empty last_name)
+            if student.admin.last_name:
+                full_name = student.admin.first_name + " " + student.admin.last_name
+            else:
+                full_name = student.admin.first_name
             data = {
                     "id": student.id,
-                    "name": student.admin.last_name + " " + student.admin.first_name
+                    "name": full_name
                     }
             student_data.append(data)
         return JsonResponse(json.dumps(student_data), content_type='application/json', safe=False)
@@ -116,8 +127,13 @@ def get_student_attendance(request):
         attendance_data = AttendanceReport.objects.filter(attendance=date)
         student_data = []
         for attendance in attendance_data:
+            # Handle single-word names (empty last_name)
+            if attendance.student.admin.last_name:
+                full_name = attendance.student.admin.first_name + " " + attendance.student.admin.last_name
+            else:
+                full_name = attendance.student.admin.first_name
             data = {"id": attendance.student.admin.id,
-                    "name": attendance.student.admin.last_name + " " + attendance.student.admin.first_name,
+                    "name": full_name,
                     "status": attendance.status}
             student_data.append(data)
         return JsonResponse(json.dumps(student_data), content_type='application/json', safe=False)

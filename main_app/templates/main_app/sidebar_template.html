@@ -211,6 +211,29 @@
                     </a>
                 </li>
 
+                <!-- Resume Upload for Admin -->
+                <li class="nav-item">
+                    {% url 'upload_resume' as upload_resume %}
+                    <a href="{{upload_resume}}" class="nav-link {% if upload_resume == request.path %} active {% endif %}">
+                        <i class="nav-icon fas fa-file-upload"></i>
+                        <p>
+                            Upload Resume
+
+                        </p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    {% url 'manage_resume_uploads' as manage_resume_uploads %}
+                    <a href="{{manage_resume_uploads}}" class="nav-link {% if manage_resume_uploads == request.path %} active {% endif %}">
+                        <i class="nav-icon fas fa-tasks"></i>
+                        <p>
+                            Manage Resumes
+
+                        </p>
+                    </a>
+                </li>
+
                 <li class="nav-item">
                     {% url 'admin_notify_staff' as admin_notify_staff %}
                     <a href="{{admin_notify_staff}}"

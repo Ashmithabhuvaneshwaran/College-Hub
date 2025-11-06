@@ -9,6 +9,7 @@ from django.templatetags.static import static
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import UpdateView
+from django.contrib.auth.decorators import login_required
 
 from .forms import *
 from .models import *
@@ -253,7 +254,6 @@ def edit_staff(request, staff_id):
             first_name = form.cleaned_data.get('first_name')
             last_name = form.cleaned_data.get('last_name')
             address = form.cleaned_data.get('address')
-            username = form.cleaned_data.get('username')
             email = form.cleaned_data.get('email')
             gender = form.cleaned_data.get('gender')
             password = form.cleaned_data.get('password') or None
@@ -261,7 +261,6 @@ def edit_staff(request, staff_id):
             passport = request.FILES.get('profile_pic') or None
             try:
                 user = CustomUser.objects.get(id=staff.admin.id)
-                user.username = username
                 user.email = email
                 if password != None:
                     user.set_password(password)
@@ -282,11 +281,16 @@ def edit_staff(request, staff_id):
             except Exception as e:
                 messages.error(request, "Could Not Update " + str(e))
         else:
-            messages.error(request, "Please fil form properly")
-    else:
-        user = CustomUser.objects.get(id=staff_id)
-        staff = Staff.objects.get(id=user.id)
-        return render(request, "hod_template/edit_staff_template.html", context)
+            # Create a more detailed error message
+            form_errors = []
+            for field, errors in form.errors.items():
+                for error in errors:
+                    form_errors.append(f"{field}: {error}")
+            error_message = "Please fix the following issues: " + "; ".join(form_errors) if form_errors else "Please fill form properly"
+            messages.error(request, error_message)
+    
+    # Always return the template for GET requests, POST with form errors, or POST with exceptions
+    return render(request, "hod_template/edit_staff_template.html", context)
 
 
 def edit_student(request, student_id):
@@ -302,7 +306,6 @@ def edit_student(request, student_id):
             first_name = form.cleaned_data.get('first_name')
             last_name = form.cleaned_data.get('last_name')
             address = form.cleaned_data.get('address')
-            username = form.cleaned_data.get('username')
             email = form.cleaned_data.get('email')
             gender = form.cleaned_data.get('gender')
             password = form.cleaned_data.get('password') or None
@@ -316,7 +319,6 @@ def edit_student(request, student_id):
                     filename = fs.save(passport.name, passport)
                     passport_url = fs.url(filename)
                     user.profile_pic = passport_url
-                user.username = username
                 user.email = email
                 if password != None:
                     user.set_password(password)
@@ -333,9 +335,16 @@ def edit_student(request, student_id):
             except Exception as e:
                 messages.error(request, "Could Not Update " + str(e))
         else:
-            messages.error(request, "Please Fill Form Properly!")
-    else:
-        return render(request, "hod_template/edit_student_template.html", context)
+            # Create a more detailed error message
+            form_errors = []
+            for field, errors in form.errors.items():
+                for error in errors:
+                    form_errors.append(f"{field}: {error}")
+            error_message = "Please fix the following issues: " + "; ".join(form_errors) if form_errors else "Please Fill Form Properly!"
+            messages.error(request, error_message)
+    
+    # Always return the template for GET requests, POST with form errors, or POST with exceptions
+    return render(request, "hod_template/edit_student_template.html", context)
 
 
 def edit_course(request, course_id):
@@ -723,3 +732,92 @@ def delete_session(request, session_id):
         messages.error(
             request, "There are students assigned to this session. Please move them to another session.")
     return redirect(reverse('manage_session'))
+
+
+@login_required
+def upload_resume(request):
+    """View for admins to upload resumes. Uploads are handled by ResumeUpload model
+    which triggers automatic parsing and user creation via post_save signal."""
+    
+    if request.method == 'POST':
+        uploaded_by = request.user
+        resume_file = request.FILES.get('resume')
+        
+        if not resume_file:
+            messages.error(request, "Please select a resume file to upload.")
+            return redirect('upload_resume')
+        
+        # Create ResumeUpload instance (post_save signal will handle parsing)
+        try:
+            resume_upload = ResumeUpload.objects.create(
+                uploaded_by=uploaded_by,
+                resume=resume_file
+            )
+            messages.success(request, f"Resume uploaded successfully! Processing ID: {resume_upload.id}")
+            return redirect('manage_resume_uploads')
+        except Exception as e:
+            messages.error(request, f"Error uploading resume: {str(e)}")
+            return redirect('upload_resume')
+    
+    return render(request, 'hod_template/upload_resume.html')
+
+
+@login_required
+def manage_resume_uploads(request):
+    """View to list all uploaded resumes and their processing status."""
+    resumes = ResumeUpload.objects.all().order_by('-created_at')
+    context = {
+        'resumes': resumes
+    }
+    return render(request, 'hod_template/manage_resume_uploads.html', context)
+
+
+@login_required
+def view_timetable(request, course_id=None):
+    """View to display course timetable"""
+    
+    # Get course - default to first course or filter by ID
+    if course_id:
+        course = get_object_or_404(Course, id=course_id)
+    else:
+        course = Course.objects.first()
+    
+    # Get all timetable entries for the course
+    timetable_entries = Timetable.objects.filter(course=course)
+    
+    # Define days and periods
+    days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY']
+    periods = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
+    
+    # Create nested dictionary: {day: {period: entry}}
+    timetable_dict = {}
+    for day in days:
+        timetable_dict[day] = {}
+        for period in periods:
+            # Try to get the entry
+            try:
+                entry = timetable_entries.get(day=day, period=period)
+                timetable_dict[day][period] = entry
+            except Timetable.DoesNotExist:
+                # Create empty entry
+                timetable_dict[day][period] = {
+                    'subject': None,
+                    'is_lab': False,
+                    'is_break': False,
+                    'is_activity': False,
+                    'notes': ''
+                }
+    
+    # Get all courses for dropdown
+    all_courses = Course.objects.all()
+    
+    context = {
+        'page_title': f'Timetable - {course.name}',
+        'course': course,
+        'all_courses': all_courses,
+        'timetable': timetable_dict,
+        'days': days,
+        'periods': periods
+    }
+    return render(request, 'hod_template/view_timetable.html', context)
+

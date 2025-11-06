@@ -1,0 +1,97 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+{% block page_title %}
+Upload Resume
+{% endblock page_title %}
+
+{% block content %}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- general form elements -->
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Upload Resume - AI Automated User Creation</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    
+                    <!-- Display messages -->
+                    {% if messages %}
+                    <div class="m-3">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- form start -->
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Upload Resume File</label>
+                                <div class="input-group">
+                                    <div class="custom-file">
+                                        <input type="file" name="resume" class="custom-file-input" id="resumeFile" 
+                                               accept=".pdf,.docx,.doc,.txt" required>
+                                        <label class="custom-file-label" for="resumeFile">Choose file</label>
+                                    </div>
+                                </div>
+                                <small class="form-text text-muted">
+                                    Supported formats: PDF, DOCX, DOC, TXT. The system will automatically extract 
+                                    email, name, and other details to create a user account.
+                                </small>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <h5><i class="icon fas fa-info"></i> How it works:</h5>
+                                <ul class="mb-0">
+                                    <li>Upload a resume (PDF, DOCX, or text file)</li>
+                                    <li>AI parser extracts email, name, phone, and user type (Student/Staff)</li>
+                                    <li>System automatically creates a user account with a random password</li>
+                                    <li>Check "Manage Resume Uploads" to view processing status and any errors</li>
+                                    <li>If email is missing or user already exists, an error will be logged</li>
+                                </ul>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Uploaded by:</label>
+                                <p class="form-control-static"><strong>{{ request.user.first_name }} {{ request.user.last_name }}</strong> ({{ request.user.email }})</p>
+                            </div>
+                        </div>
+                        <!-- /.card-body -->
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload"></i> Upload Resume
+                            </button>
+                            <a href="{% url 'manage_resume_uploads' %}" class="btn btn-secondary">
+                                <i class="fas fa-list"></i> View All Uploads
+                            </a>
+                            <a href="{% url 'admin_home' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Home
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <!-- /.card -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Update file input label with selected filename
+document.querySelector('.custom-file-input').addEventListener('change', function(e) {
+    var fileName = e.target.files[0].name;
+    var label = e.target.nextElementSibling;
+    label.textContent = fileName;
+});
+</script>
+{% endblock content %}
