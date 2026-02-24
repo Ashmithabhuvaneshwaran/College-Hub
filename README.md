@@ -54,35 +54,35 @@
 ### Login Page
 User authentication with email and password, reCAPTCHA integration, and password reset functionality.
 
-![Login Page](screenshots/login-page.png)
+![Login Page](screenshots/login-page.jpg)
 
 ---
 
 ### Admin Dashboard
 Overview dashboard with key statistics, AI-Powered Student Regularity Analysis, and At-Risk Students monitoring.
 
-![Admin Dashboard](screenshots/admin-dashboard.png)
+![Admin Dashboard](screenshots/admin-dashboard.jpg)
 
 ---
 
 ### Course Management
 Add, edit, and delete courses with a structured table view.
 
-![Course Management](screenshots/course-management.png)
+![Profile Update](screenshots/profile%20update.jpg)
 
 ---
 
 ### Subject Management
 Assign subjects to staff members, link subjects to courses, and manage associations.
 
-![Subject Management](screenshots/subject-management.png)
+![Subject Management](screenshots/course-management.jpg.png)
 
 ---
 
 ### Staff Management
 View and manage staff members with profiles, photos, and detailed information.
 
-![Staff Management](screenshots/staff-management.png)
+![Staff Management](screenshots/staff-management.jpg)
 
 ---
 
@@ -96,21 +96,21 @@ Upload resume files for automated user creation with intelligent name, course, a
 ### Manage Resume Uploads
 Track resume processing status, view parsing results, and handle any extraction errors.
 
-![Manage Resume Uploads](screenshots/manage-resume-uploads.png)
+![Manage Resume Uploads](screenshots/manage-resume-uploads.jpg)
 
 ---
 
 ### Attendance & Analytics
 Student attendance tracking charts, leave overview with visual representation, and real-time attendance marking.
 
-![Attendance & Analytics](screenshots/attendance-analytics.png)
+![Attendance & Analytics](screenshots/course-management.jpg)
 
 ---
 
 ### AI Chatbot Assistant
 Intelligent chatbot for leave applications, announcements, and student support.
 
-![AI Chatbot Assistant](screenshots/ai-chatbot-assistant.png)
+![AI Chatbot Assistant](screenshots/ai-chatbot-assistant.jpg)
 
 ---
 
@@ -120,12 +120,6 @@ Students and staff can apply for leave with automated chatbot assistance.
 ![Apply for Leave](screenshots/apply-for-leave.png)
 
 ---
-
-### User Profile
-Edit personal information, update password securely, and upload profile pictures.
-
-![User Profile](screenshots/user-profile.png)
-
 ---
 
 ## ✨ Key Features
