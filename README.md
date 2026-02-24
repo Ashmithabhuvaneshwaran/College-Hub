@@ -52,54 +52,79 @@
 ## 📸 Screenshots
 
 ### Login Page
-- User authentication with email and password
-- reCAPTCHA integration for security
-- "Remember Me" functionality
-- Password reset option
+User authentication with email and password, reCAPTCHA integration, and password reset functionality.
+
+![Login Page](screenshots/login-page.png)
+
+---
 
 ### Admin Dashboard
-- Overview dashboard with key statistics
-- Total Students, Staff, Courses, and Subjects counts
-- AI-Powered Student Regularity Analysis
-- At-Risk Students monitoring
-- Quick access to all management features
+Overview dashboard with key statistics, AI-Powered Student Regularity Analysis, and At-Risk Students monitoring.
+
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+---
 
 ### Course Management
-- Add and manage courses
-- Edit course details
-- Delete courses with a single click
-- View all courses in a structured table
+Add, edit, and delete courses with a structured table view.
+
+![Course Management](screenshots/course-management.png)
+
+---
 
 ### Subject Management
-- Assign subjects to staff members
-- Link subjects to courses
-- Edit and delete subject assignments
-- View staff and course associations
+Assign subjects to staff members, link subjects to courses, and manage associations.
+
+![Subject Management](screenshots/subject-management.png)
+
+---
 
 ### Staff Management
-- View all staff members with details
-- Manage staff profiles
-- Edit staff information
-- Delete staff records
-- Avatar/Profile picture display
+View and manage staff members with profiles, photos, and detailed information.
+
+![Staff Management](screenshots/staff-management.png)
+
+---
+
+### Upload Resume (AI Resume Parser)
+Upload resume files for automated user creation with intelligent name, course, and gender extraction.
+
+![Upload Resume](screenshots/upload-resume.png)
+
+---
+
+### Manage Resume Uploads
+Track resume processing status, view parsing results, and handle any extraction errors.
+
+![Manage Resume Uploads](screenshots/manage-resume-uploads.png)
+
+---
 
 ### Attendance & Analytics
-- Student attendance tracking charts
-- Leave overview with visual representation
-- Students per course distribution
-- Subjects per course analysis
-- Real-time attendance marking
+Student attendance tracking charts, leave overview with visual representation, and real-time attendance marking.
+
+![Attendance & Analytics](screenshots/attendance-analytics.png)
+
+---
+
+### AI Chatbot Assistant
+Intelligent chatbot for leave applications, announcements, and student support.
+
+![AI Chatbot Assistant](screenshots/ai-chatbot-assistant.png)
+
+---
+
+### Apply for Leave
+Students and staff can apply for leave with automated chatbot assistance.
+
+![Apply for Leave](screenshots/apply-for-leave.png)
+
+---
 
 ### User Profile
-- Edit personal information (Name, Email, Gender)
-- Update password securely
-- Upload profile pictures
-- Manage address and contact details
+Edit personal information, update password securely, and upload profile pictures.
 
-> Add your screenshot files to the `screenshots/` folder and update the README with images using:
-> ```markdown
-> ![Screenshot Name](screenshots/filename.png)
-> ```
+![User Profile](screenshots/user-profile.png)
 
 ---
 
