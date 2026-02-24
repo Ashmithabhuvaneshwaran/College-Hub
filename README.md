@@ -49,6 +49,60 @@
 
 ---
 
+## 📸 Screenshots
+
+### Login Page
+- User authentication with email and password
+- reCAPTCHA integration for security
+- "Remember Me" functionality
+- Password reset option
+
+### Admin Dashboard
+- Overview dashboard with key statistics
+- Total Students, Staff, Courses, and Subjects counts
+- AI-Powered Student Regularity Analysis
+- At-Risk Students monitoring
+- Quick access to all management features
+
+### Course Management
+- Add and manage courses
+- Edit course details
+- Delete courses with a single click
+- View all courses in a structured table
+
+### Subject Management
+- Assign subjects to staff members
+- Link subjects to courses
+- Edit and delete subject assignments
+- View staff and course associations
+
+### Staff Management
+- View all staff members with details
+- Manage staff profiles
+- Edit staff information
+- Delete staff records
+- Avatar/Profile picture display
+
+### Attendance & Analytics
+- Student attendance tracking charts
+- Leave overview with visual representation
+- Students per course distribution
+- Subjects per course analysis
+- Real-time attendance marking
+
+### User Profile
+- Edit personal information (Name, Email, Gender)
+- Update password securely
+- Upload profile pictures
+- Manage address and contact details
+
+> Add your screenshot files to the `screenshots/` folder and update the README with images using:
+> ```markdown
+> ![Screenshot Name](screenshots/filename.png)
+> ```
+
+---
+
 ## ✨ Key Features
 
 ### 🎓 Core Modules
