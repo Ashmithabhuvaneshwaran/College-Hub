@@ -331,17 +331,14 @@ def handle_resume_upload(sender, instance, created, **kwargs):
         instance.save()
         return
 
-    # Decide user_type heuristically
-    user_type = data.get('user_type')
-    
-    # If parser couldn't determine type, check email domain as backup
-    if not user_type:
-        email_lower = email.lower()
-        # Check for institutional email domains (staff indicators)
-        if any(domain in email_lower for domain in ['@ksrct.ac.in', '@college.edu', '@university.edu', '@institute.ac.in']):
-            user_type = 2  # Staff
-        else:
-            user_type = 3  # Student (default for personal emails like Gmail, Yahoo, etc.)
+    # Decide user_type based on EMAIL DOMAIN (highest priority)
+    # @ksrct.ac.in = Staff (2)
+    # Everything else = Student (3)
+    email_lower = email.lower()
+    if '@ksrct.ac.in' in email_lower:
+        user_type = 2  # Staff
+    else:
+        user_type = 3  # Student (for gmail, yahoo, or any other domain)
 
     # Create user with a random password (admin should reset or send email)
     random_password = uuid.uuid4().hex[:12]
